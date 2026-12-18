@@ -105,8 +105,10 @@ new #[Title('Staff register')] class extends Component {
 }; ?>
 
 <section class="w-full space-y-6">
-    <flux:heading size="xl" level="1">{{ __('Staff register') }}</flux:heading>
-
+    <flux:heading size="xl" level="1">{{ __('Staff Register') }}</flux:heading>
+    @can('staff.create')
+    <flux:button variant="primary" :href="route('staff.create')" wire:navigate>{{ __('Add staff') }}</flux:button>
+    @endcan
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <flux:input
             wire:model.live.debounce.300ms="search"
@@ -159,6 +161,7 @@ new #[Title('Staff register')] class extends Component {
                     <th class="py-2 text-start">{{ __('Department') }}</th>
                     <th class="py-2 text-start">{{ __('Unit') }}</th>
                     <th class="py-2 text-start">{{ __('Status') }}</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -171,10 +174,15 @@ new #[Title('Staff register')] class extends Component {
                         <td class="py-2 pe-4">{{ $member->department->name }}</td>
                         <td class="py-2 pe-4">{{ $member->unit?->name ?? '—' }}</td>
                         <td class="py-2 pe-4">{{ ucfirst($member->employment_status) }}</td>
+                        <td class="py-2 text-end">
+                            @can('staff.update')
+                                <flux:button size="xs" :href="route('staff.edit', $member->id)" wire:navigate>{{ __('Edit') }}</flux:button>
+                            @endcan
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="py-6 text-center text-zinc-500">{{ __('No staff match your search.') }}</td>
+                        <td colspan="8" class="py-6 text-center text-zinc-500">{{ __('No staff match your search.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -15,6 +15,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('staff', 'pages::staff.index')
     ->middleware('can:staff.view')
     ->name('staff.index');
+    
+    Route::livewire('staff/create', 'pages::staff.form')
+    ->middleware('can:staff.create')
+    ->name('staff.create');
+
+    Route::livewire('staff/{staffId}/edit', 'pages::staff.form')
+        ->whereNumber('staffId')
+        ->middleware('can:staff.update')
+        ->name('staff.edit');
 });
 
 require __DIR__.'/settings.php';

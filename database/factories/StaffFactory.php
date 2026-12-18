@@ -12,17 +12,17 @@ class StaffFactory extends Factory
     public function definition(): array
     {
         return [
-            'staff_id' => 'NAS/PS'.fake()->unique()->numerify('####'),
+            'staff_id' => 'NAS/PS/'.fake()->unique()->numerify('####'),
             'surname' => fake()->lastName(),
             'first_name' => fake()->firstName(),
             'other_names' => null,
             'gender' => fake()->randomElement(config('staff.genders')),
             'designation' => fake()->jobTitle(),
-            'grade_level' => (string) fake()->numberBetween(7, 17),
+            'grade_level' => (string) fake()->numberBetween(5, 17),
             'department_id' => Department::factory(),
             'unit_id' => null,
             'employment_status' => 'active',
-            'official_email' => fake()->unique()->userName().'@naseni.gov.ng',
+            'official_email' => fake()->unique()->userName().'@example.com',
             'phone_number' => fake()->numerify('080########'),
         ];
     }
