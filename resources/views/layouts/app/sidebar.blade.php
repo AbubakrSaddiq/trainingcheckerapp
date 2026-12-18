@@ -20,6 +20,11 @@
                             {{ __('Users') }}
                         </flux:sidebar.item>
                     @endcan
+                    @can('reference-data.manage')
+                       <flux:sidebar.item icon="building-office" :href="route('reference-data.index')" :current="request()->routeIs('reference-data.index')" wire:navigate>
+                            {{ __('Departments') }}
+                        </flux:sidebar.item>
+                    @endcan
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
