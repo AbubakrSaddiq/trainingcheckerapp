@@ -168,7 +168,7 @@ new #[Title('Staff register')] class extends Component {
                 @forelse ($this->staff as $member)
                     <tr wire:key="staff-{{ $member->id }}" class="border-b border-zinc-200 dark:border-zinc-700">
                         <td class="py-2 pe-4 whitespace-nowrap">{{ $member->staff_id }}</td>
-                        <td class="py-2 pe-4">{{ $member->fullName() }}</td>
+                        <td class="py-2 pe-4"><flux:link :href="route('staff.show', $member->id)" wire:navigate>{{ $member->fullName() }}</flux:link></td>
                         <td class="py-2 pe-4">{{ $member->designation }}</td>
                         <td class="py-2 pe-4">{{ $member->grade_level }}</td>
                         <td class="py-2 pe-4">{{ $member->department->name }}</td>
